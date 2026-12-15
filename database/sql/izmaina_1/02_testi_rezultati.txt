@@ -1,0 +1,58 @@
+tabula       | pirms | saglabati
+users        | 7     | 7        
+pilsetas     | 3     | 3        
+nomas_punkti | 5     | 5        
+velosipedi   | 8     | 8        
+rezervacijas | 6     | 6        
+parvietojumi | 3     | 3        
+klienti_zuduši | rezervacijas_zudušas | parvietojumi_zuduši | velosipedi_zuduši
+0              | 0                    | 0                   | 0                
+id | statuss   | sakuma_punkts_id | planotais_beigu_punkts_id | beigu_punkts_id
+1  | pabeigta  | 1                | 1                         | 1              
+2  | pabeigta  | 2                | 3                         | 3              
+3  | pabeigta  | 4                | 4                         | 4              
+4  | atcelta   | 3                | 3                         | NULL           
+5  | rezerveta | 1                | 1                         | NULL           
+6  | rezerveta | 5                | 5                         | NULL           
+23 | pabeigta  | 2                | 2                         | 2              
+31 | pabeigta  | 3                | 5                         | 5              
+id | velosipeds_id | no_punkta_id | uz_punktu_id | iemesls     | rezervacija_id
+1  | 3             | 2            | 3            | noma        | 2             
+2  | 3             | 3            | 2            | parvadajums | NULL          
+3  | 6             | 4            | 3            | parvadajums | NULL          
+9  | 2             | 1            | 2            | parvadajums | NULL          
+12 | 3             | 2            | 5            | parvadajums | NULL          
+17 | 8             | 5            | 1            | parvadajums | NULL          
+18 | 5             | 3            | 5            | noma        | 31            
+rezervacija_id | klients       | velosipeds | statuss   | sakuma_pilseta | beigu_pilseta | starp_pilsetam
+1              | Anna Bērziņa  | RL-001     | pabeigta  | Cēsis          | Cēsis         | false         
+2              | Jānis Kalniņš | RL-003     | pabeigta  | Cēsis          | Valmiera      | true          
+3              | Līga Ozola    | RL-007     | pabeigta  | Rīga           | Rīga          | false         
+4              | Anna Bērziņa  | RL-005     | atcelta   | Valmiera       | Valmiera      | false         
+5              | Mārtiņš Liepa | RL-002     | rezerveta | Cēsis          | Cēsis         | false         
+6              | Elīna Kļaviņa | RL-008     | rezerveta | Rīga           | Rīga          | false         
+23             | daniks        | RL-003     | pabeigta  | Cēsis          | Cēsis         | false         
+31             | daniks        | RL-005     | pabeigta  | Valmiera       | Rīga          | true          
+OK, ietekmētas rindas: 1
+KĻŪDA: conflicting key value violates exclusion constraint "rezervacijas_bez_parklasanas"
+OK, ietekmētas rindas: 1
+OK, ietekmētas rindas: 1
+(0 rindas)
+velosipeds_id | kods   | punkts            | pilseta
+1             | RL-001 | Cēsis Centrs      | Cēsis  
+2             | RL-002 | Cēsis Stacija     | Cēsis  
+4             | RL-004 | Cēsis Stacija     | Cēsis  
+5             | RL-005 | Rīga Centrālā st. | Rīga   
+7             | RL-007 | Rīga Vecrīga      | Rīga   
+OK, ietekmētas rindas: 1
+OK, ietekmētas rindas: 1
+KĻŪDA: new row for relation "velosipedi" violates check constraint "velosipedi_atrasanas_check"
+KĻŪDA: new row for relation "rezervacijas" violates check constraint "rezervacijas_pabeigta_check"
+pilseta  | punkts            | ietilpiba | velosipedi_punkta | pieejami
+Cēsis    | Cēsis Centrs      | 20        | 1                 | 1       
+Cēsis    | Cēsis Stacija     | 20        | 2                 | 2       
+Rīga     | Rīga Centrālā st. | 20        | 1                 | 1       
+Rīga     | Rīga Vecrīga      | 20        | 0                 | 0       
+Valmiera | Valmiera Centrs   | 20        | 1                 | 1       
+
+(ROLLBACK)
