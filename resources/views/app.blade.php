@@ -37,7 +37,8 @@
         @fonts
 
         @viteReactRefresh
-        @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        @php($pageEntry = 'resources/js/pages/' . $page['component'] . ($page['component'] === 'rides' ? '.jsx' : '.tsx'))
+        @vite(['resources/css/app.css', 'resources/js/app.tsx', $pageEntry])
         <x-inertia::head>
             <title>{{ config('app.name', 'Laravel') }}</title>
         </x-inertia::head>
@@ -46,3 +47,4 @@
         <x-inertia::app />
     </body>
 </html>
+
